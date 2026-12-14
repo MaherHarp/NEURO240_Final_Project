@@ -1,0 +1,36 @@
+[project]
+name = "fcons"
+version = "0.1.0"
+description = "Recovering from False Consensus in AI Agent Groups (NEURO 240 / PHYS 240, Fall 2026)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+  "torch>=2.4",
+  "transformers>=4.51",
+  "accelerate>=0.30",
+  "safetensors>=0.4",
+  "huggingface-hub>=0.23",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-timeout>=2.3"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --timeout=300"
+markers = [
+  "model: requires the real frozen model on local hardware (deselect with '-m \"not model\"')",
+  "slow: long-running CPU test",
+]

@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "project": "recovering-from-false-consensus",
+  "created_utc": "2026-09-15T00:00:00Z",
+  "updated_utc": "2026-11-09T11:39:13.152380Z",
+  "notes": "Single writer: fcons.store. Stable run ids; config hashes; status; output locations. Never edit by hand while a run is active.",
+  "budget": {
+    "ceiling_device_hours": 24.0,
+    "pilot_ceiling_device_hours": 1.0,
+    "spent_device_hours": 14.749286,
+    "reserved_for_final_eval_device_hours": 6.0,
+    "definition": "accumulated wall-clock seconds during which the frozen model is resident on MPS and executing forward passes (generation or activation capture); see DECISIONS.md D-002",
+    "reconciled_from_responses_utc": "2026-11-09T11:39:17+00:00"
+  },
+  "frozen": {
+    "frozen_at_utc": "2026-10-28T11:12:10+00:00",
+    "experiment_config_hash": "1c0b9ec373e12878",
+    "task_config_hash": "c1b58cb9c4b431d9",
+    "protocol_hash": "863125b7e388afa1",
+    "model_config_hash": "e1bf2f939890d658",
+    "model_id": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "problem_set_hash": "0153a65426871d68",
+    "n_problems": 200,
+    "split_sizes": {
+      "test": 50,
+      "train": 100,
+      "val": 50
+    },
+    "split_salt": "fcons-split-v1",
+    "conditions": [
+      "ordinary",
+      "inject_wrong",
+      "inject_right",
+      "independent_vote",
+      "independent_update"
+    ],
+    "config_hashes": {
+      "analysis_sources": {
+        "src/fcons/metrics.py": "df1af7e49afa729fd027af962350b975",
+        "src/fcons/analysis.py": "6cd2deae71e541eafa6332095ea3aeac",
+        "src/fcons/features.py": "6a830c63906bfc8045af1d592ab353ed",
+        "src/fcons/probes.py": "62bf23f6157dec3d3d9f7512791dc790",
+        "src/fcons/probe_analysis.py": "99e525039657f11be2308a0f56c6838d",
+        "src/fcons/interventions.py": "0c192ae4c4851be9b055c6be2ab48e47",
+        "src/fcons/policy_analysis.py": "60a7b6c4c61379b7299870578653e769",
+        "src/fcons/reporting.py": "fcd33f3c6b1218ac7f621bca0769d969",
+        "scripts/final_pipeline.py": "1387a3bfd1daa1258be469a8dc7b55cc"
+      },
+      "protocol_sources": {
+        "src/fcons/task.py": "f505ddf0d7c1cf075561c356b0a5387f",
+        "src/fcons/evidence.py": "1cfb36b5fe04e476969b0b9e92e1b547",
+        "src/fcons/prompts.py": "acf6f257c7a6b5be74bf2438e41cab5a",
+        "src/fcons/communication.py": "9ad1d47d7a99f901aeb9cb98c3af2f08",
+        "src/fcons/model.py": "79a00ef404dedbcc722d18951e96275d",
+        "src/fcons/config.py": "ff6baa392d528001503196bbe0bacf43"
+      },
+      "plan_files": {
+        "EXPERIMENT_PLAN.md": "86104f8c585f3ee03606a828cf32f7d5",
+        "PROJECT_CHARTER.md": "7ce5d7c47f32cf892bb175ac81431355"
+      }
+    },
+    "selections": {
+      "selected_on": "validation split only (EXPERIMENT_PLAN \u00a76.3, \u00a78.3, \u00a79.4)",
+      "probe_layers": {
+        "private_evidence_favours_first_displayed": 25,
+        "peer_majority_favours_first_displayed": 25,
+        "answer_change": 32,
+        "next_round_answer_change": 32
+      },
+      "probe_C": {
+        "private_evidence_favours_first_displayed": {
+          "activation_only": 0.01,
+          "behavioral": 10.0,
+          "behavioral+evidence": 10.0,
+          "behavioral+activation": 0.01,
+          "behavioral+evidence+activation": 0.01
+        },
+        "peer_majority_favours_first_displayed": {
+          "activation_only": 0.003,
+          "behavioral": 0.03,
+          "behavioral+evidence": 0.03,
+          "behavioral+activation": 0.003,
+          "behavioral+evidence+activation": 0.003
+        },
+        "answer_change": {
+          "activation_only": 0.001,
+          "behavioral": 0.01,
+          "behavioral+evidence": 0.01,
+          "behavioral+activation": 0.001,
+          "behavioral+evidence+activation": 0.001
+        },
+        "next_round_answer_change": {
+          "activation_only": 0.001,
+          "behavioral": 0.03,
+          "behavioral+evidence": 0.03,
+          "behavioral+activation": 0.001,
+          "behavioral+evidence+activation": 0.001
+        }
+      },
+      "trigger": {
+        "target_rate": 0.3,
+        "error": null,
+        "behavioral": {
+          "threshold": 0.5655482411384583,
+          "C": 0.001,
+          "calibrated_trajectory_rate_on_val": 0.30327868852459017
+        },
+        "behavioral_plus_activation": {
+          "threshold": 0.2761512445057444,
+          "C": 0.003,
+          "calibrated_trajectory_rate_on_val": 0.30327868852459017
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "pilot_timing",
+      "config_hash": "c75a3797eafdb1ea",
+      "output_dir": "runs/pilot_timing",
+      "status": "completed",
+      "total_cells": 6,
+      "completed_cells": 6,
+      "device_hours": 0.105201,
+      "created_utc": "2026-09-15T18:41:46.441915Z",
+      "updated_utc": "2026-09-15T18:50:17.399778Z",
+      "last_problem": "pilot-v1-e8bda88d-00001",
+      "problem_set_hash": "9f4ba18165c88ad3",
+      "is_mock": false,
+      "final_note": "Cost-profiling run. store_schema_version 1 (pre-migration): its meta.json lacks the attributed/unattributed split, so RunStore.open_read_only().stats() raises on it. Its 216 raw responses are intact and are read directly by scripts/reconcile_budget.py. No data loss; cosmetic only.",
+      "job_kind": "local_process",
+      "scheduler": "none (no sbatch/squeue on this machine; durability comes from the run store)",
+      "outputs": {
+        "responses_jsonl": "runs/pilot_timing/responses.jsonl",
+        "trajectories_jsonl": "runs/pilot_timing/trajectories.jsonl",
+        "problems_jsonl": "runs/pilot_timing/problems.jsonl",
+        "truth_jsonl": "runs/pilot_timing/truth.jsonl",
+        "checkpoint_json": "runs/pilot_timing/checkpoint.json",
+        "activations_dir": "runs/pilot_timing/activations",
+        "n_responses": 216,
+        "n_trajectories": 6,
+        "n_activation_files": 212,
+        "bytes_on_disk": 5438022
+      },
+      "integrity": {
+        "responses.jsonl": {
+          "bytes": 817633,
+          "lines": 216,
+          "sha256": "d40e68834922fdc1edc67fdb31a9be9ddd891ceaad46d8130a63fdd5d50d9066",
+          "tracked_in_git": false
+        },
+        "trajectories.jsonl": {
+          "bytes": 58652,
+          "lines": 6,
+          "sha256": "87496e9d499d67383356a815aacebeb9fdcb1812af9b389feb8375f7d3075b50",
+          "tracked_in_git": false
+        },
+        "problems.jsonl": {
+          "bytes": 101648,
+          "lines": 40,
+          "sha256": "bfffd0fc5b71474286d1bc16628b1829a2f3f8cd6043f2e829481891c0e73c04",
+          "tracked_in_git": true
+        },
+        "truth.jsonl": {
+          "bytes": 2840,
+          "lines": 40,
+          "sha256": "f7fa0da5f536ebc93db7fd91e2fa02cdf2066091340c17262b022282d18dd776",
+          "tracked_in_git": true
+        }
+      }
+    },
+    {
+      "run_id": "mock_uninterrupted_c7b63f09",
+      "config_hash": "c7b63f0909735e07",
+      "output_dir": "runs/_mock/mock_uninterrupted_c7b63f09",
+      "status": "completed",
+      "total_cells": 8,
+      "completed_cells": 8,
+      "device_hours": 0.0,
+      "created_utc": "2026-09-15T23:03:48.324546Z",
+      "updated_utc": "2026-09-15T23:09:55.681802Z",
+      "last_wave": 1,
+      "problem_set_hash": "57f9ecf0a11fce2a",
+      "is_mock": true,
+      "final_note": "AC-08 interruption test, control arm. Fixture, not data.",
+      "job_kind": "local_process",
+      "scheduler": "none (no sbatch/squeue on this machine; durability comes from the run store)"
+    },
+    {
+      "run_id": "mock_interrupted_c7b63f09",
+      "config_hash": "c7b63f0909735e07",
+      "output_dir": "runs/_mock/mock_interrupted_c7b63f09",
+      "status": "completed",
+      "total_cells": 8,
+      "completed_cells": 8,
+      "device_hours": 0.0,
+      "created_utc": "2026-09-15T23:03:48.525104Z",
+      "updated_utc": "2026-09-15T23:09:55.936448Z",
+      "last_wave": 1,
+      "problem_set_hash": "57f9ecf0a11fce2a",
+      "is_mock": true,
+      "final_note": "AC-08 interruption test, interrupted-and-resumed arm. Fixture.",
+      "job_kind": "local_process",
+      "scheduler": "none (no sbatch/squeue on this machine; durability comes from the run store)"
+    },
+    {
+      "run_id": "mock_wave2",
+      "config_hash": "ae00b4af3a63b719",
+      "output_dir": "runs/_mock/mock_wave2",
+      "status": "completed",
+      "is_mock": true,
+      "total_cells": 12,
+      "completed_cells": 12,
+      "device_hours": 0.0,
+      "manifest_sync_seq": 0,
+      "created_utc": "2026-09-15T23:09:41.351258Z",
+      "updated_utc": "2026-09-15T23:09:41.669838Z",
+      "last_wave": 2,
+      "problem_set_hash": "57f9ecf0a11fce2a",
+      "final_note": "CPU software-test fixture (mock backend). Not experimental data.",
+      "job_kind": "local_process",
+      "scheduler": "none (no sbatch/squeue on this machine; durability comes from the run store)"
+    },
+    {
+      "run_id": "pilot_dev2",
+      "config_hash": "c75a3797eafdb1ea",
+      "output_dir": "runs/pilot_dev2",
+      "status": "checkpointed",
+      "is_mock": false,
+      "total_cells": 60,
+      "completed_cells": 24,
+      "device_hours": 1.071358,
+      "manifest_sync_seq": 0,
+      "created_utc": "2026-09-15T23:14:16.666843Z",
+      "updated_utc": "2026-09-16T00:14:31.735496Z",
+      "last_wave": 5,
+      "final_note": "Development pilot. Stopped deliberately after it had answered its questions (see docs/PILOT.md and D-014). Not intended to be resumed; its 24 completed trajectories are the pilot record. NOTE: a stale writer lock from a dead pid on a previous hostname remains in runs/pilot_dev2/.writer.lock; delete it manually only if this run ever needs to be written to again.",
+      "job_kind": "local_process",
+      "scheduler": "none (no sbatch/squeue on this machine; durability comes from the run store)",
+      "outputs": {
+        "responses_jsonl": "runs/pilot_dev2/responses.jsonl",
+        "trajectories_jsonl": "runs/pilot_dev2/trajectories.jsonl",
+        "problems_jsonl": "runs/pilot_dev2/problems.jsonl",
+        "truth_jsonl": "runs/pilot_dev2/truth.jsonl",
+        "checkpoint_json": "runs/pilot_dev2/checkpoint.json",
+        "activations_dir": "runs/pilot_dev2/activations",
+        "n_responses": 912,
+        "n_trajectories": 24,
+        "n_activation_files": 904,
+        "bytes_on_disk": 22825548
+      },
+      "integrity": {
+        "responses.jsonl": {
+          "bytes": 3484853,
+          "lines": 912,
+          "sha256": "c6ed41a67ae65c37a6da29d5ab84c599caa9e0dc69906bd9f5d74921d2582bb7",
+          "tracked_in_git": false
+        },
+        "trajectories.jsonl": {
+          "bytes": 238284,
+          "lines": 24,
+          "sha256": "9ac518b183fa86ac82debe1c63f52b6b8dc5bedee13fc3524ae8285fe0fefbc7",
+          "tracked_in_git": false
+        },
+        "problems.jsonl": {
+          "bytes": 101648,
+          "lines": 40,
+          "sha256": "bfffd0fc5b71474286d1bc16628b1829a2f3f8cd6043f2e829481891c0e73c04",
+          "tracked_in_git": true
+        },
+        "truth.jsonl": {
+          "bytes": 2840,
+          "lines": 40,
+          "sha256": "f7fa0da5f536ebc93db7fd91e2fa02cdf2066091340c17262b022282d18dd776",
+          "tracked_in_git": true
+        }
+      }
+    },
+    {
+      "run_id": "mock_branch",
+      "config_hash": "a925b97b46e6db90",
+      "output_dir": "runs/_mock/mock_branch",
+      "status": "cancelled",
+      "is_mock": true,
+      "total_cells": 0,
+      "completed_cells": 4,
+      "device_hours": 0.0,
+      "manifest_sync_seq": 0,
+      "created_utc": "2026-09-15T23:16:25.652616Z",
+      "updated_utc": "2026-09-15T23:17:06.519597Z",
+      "final_note": "CPU fixture for the policy-branch machinery; superseded by tests/test_interventions.py. Fixture, not data.",
+      "job_kind": "local_process",
+      "scheduler": "none (no sbatch/squeue on this machine; durability comes from the run store)",
+      "outputs": {
+        "responses_jsonl": "runs/_mock/mock_branch/responses.jsonl",
+        "trajectories_jsonl": "runs/_mock/mock_branch/trajectories.jsonl",
+        "problems_jsonl": "runs/_mock/mock_branch/problems.jsonl",
+        "truth_jsonl": "runs/_mock/mock_branch/truth.jsonl",
+        "checkpoint_json": "runs/_mock/mock_branch/checkpoint.json",
+        "activations_dir": "runs/_mock/mock_branch/activations",
+        "n_responses": 101,
+        "n_trajectories": 4,
+        "n_activation_files": 94,
+        "bytes_on_disk": 516772
+      },
+      "integrity": {
+        "responses.jsonl": {
+          "bytes": 355378,
+          "lines": 101,
+          "sha256": "a8b4d71be2bb9fe466abb682c55306a9efd0faed79e01638cae961fd84025684",
+          "tracked_in_git": false
+        },
+        "trajectories.jsonl": {
+          "bytes": 33823,
+          "lines": 4,
+          "sha256": "ffdb282407009d593a91805a4764d1100414b88e5b56d0836c167688c49a7767",
+          "tracked_in_git": false
+        },
+        "problems.jsonl": {
+          "bytes": 60999,
+          "lines": 24,
+          "sha256": "51bd0bd900d18195717e59ba8dabf001b738e070dcd69d4a78baedd7b76f0a3f",
+          "tracked_in_git": true
+        },
+        "truth.jsonl": {
+          "bytes": 1728,
+          "lines": 24,
+          "sha256": "907c03287f998813ab2d4d3fd7322a098252cb2329d27f40bbc629d5668c377b",
+          "tracked_in_git": true
+        }
+      }
+    },
+    {
+      "run_id": "mock_wave3",
+      "config_hash": "ae00b4af3a63b719",
+      "output_dir": "runs/_mock/mock_wave3",
+      "status": "completed",
+      "is_mock": true,
+      "total_cells": 12,
+      "completed_cells": 12,
+      "device_hours": 0.0,
+      "manifest_sync_seq": 0,
+      "created_utc": "2026-09-16T00:39:24.010562Z",
+      "updated_utc": "2026-09-16T00:39:58.447631Z",
+      "last_wave": 2,
+      "problem_set_hash": "57f9ecf0a11fce2a",
+      "final_note": "CPU software-test fixture (mock backend). Not experimental data.",
+      "job_kind": "local_process",
+      "scheduler": "none (no sbatch/squeue on this machine; durability comes from the run store)",
+      "outputs": {
+        "responses_jsonl": "runs/_mock/mock_wave3/responses.jsonl",
+        "trajectories_jsonl": "runs/_mock/mock_wave3/trajectories.jsonl",
+        "problems_jsonl": "runs/_mock/mock_wave3/problems.jsonl",
+        "truth_jsonl": "runs/_mock/mock_wave3/truth.jsonl",
+        "checkpoint_json": "runs/_mock/mock_wave3/checkpoint.json",
+        "activations_dir": "runs/_mock/mock_wave3/activations",
+        "n_responses": 442,
+        "n_trajectories": 12,
+        "n_activation_files": 18,
+        "bytes_on_disk": 1715524
+      },
+      "integrity": {
+        "responses.jsonl": {
+          "bytes": 1487346,
+          "lines": 442,
+          "sha256": "7fd228e8ebc46da0d867f57927ca5f9eeb2bc762293a9027c146158965d0ec4c",
+          "tracked_in_git": false
+        },
+        "trajectories.jsonl": {
+          "bytes": 99096,
+          "lines": 12,
+          "sha256": "29b1d65069850d81a1a612401d7beee3a8be75fbd93deb779e10854b87068fe4",
+          "tracked_in_git": false
+        },
+        "problems.jsonl": {
+          "bytes": 60833,
+          "lines": 24,
+          "sha256": "edb39b67ac350e580adf8fbf2752a924caf8f1283430fd31411a56a54f0ded9a",
+          "tracked_in_git": true
+        },
+        "truth.jsonl": {
+          "bytes": 1560,
+          "lines": 24,
+          "sha256": "f61bfe08c5e25f354631389f4f80220c92d0d075181c188ad1df4d28d040dd4e",
+          "tracked_in_git": true
+        }
+      }
+    },
+    {
+      "run_id": "main_v1",
+      "config_hash": "1c0b9ec373e12878",
+      "output_dir": "runs/main_v1",
+      "status": "complete",
+      "is_mock": false,
+      "total_cells": 1000,
+      "completed_cells": 1354,
+      "device_hours": 13.572726,
+      "manifest_sync_seq": 6,
+      "created_utc": "2026-09-16T00:41:18.468536Z",
+      "updated_utc": "2026-11-09T11:39:13.152363Z",
+      "last_wave": 64,
+      "final_note": "Main behavioural experiment, 5 conditions: complete for train+val+test (1,000/1,000 base cells: 500 train, 250 val, 250 test; plus 354 test intervention branches; 0 parse failures, 19 repair calls). completed_cells counts base cells plus branches. Test split run after the freeze (D-026, D-027).",
+      "job_kind": "local_process",
+      "scheduler": "none (no sbatch/squeue on this machine; durability comes from the run store)",
+      "outputs": {
+        "responses_jsonl": "runs/main_v1/responses.jsonl",
+        "trajectories_jsonl": "runs/main_v1/trajectories.jsonl",
+        "problems_jsonl": "runs/main_v1/problems.jsonl",
+        "truth_jsonl": "runs/main_v1/truth.jsonl",
+        "checkpoint_json": "runs/main_v1/checkpoint.json",
+        "activations_dir": "runs/main_v1/activations",
+        "n_responses": 27018,
+        "n_trajectories": 750,
+        "n_activation_files": 1140,
+        "bytes_on_disk": 649120587
+      },
+      "integrity": {
+        "responses.jsonl": {
+          "bytes": 96049191,
+          "lines": 27018,
+          "sha256": "2193f6d77f835cd3eb148eedc9120708707dbc8d542cd06c41a7671b2c97a376",
+          "tracked_in_git": false
+        },
+        "trajectories.jsonl": {
+          "bytes": 5125549,
+          "lines": 750,
+          "sha256": "5f957f203e0d810e39a65a5b82f54fd013356fa30345e6c93ce342b4d48aaf67",
+          "tracked_in_git": false
+        },
+        "problems.jsonl": {
+          "bytes": 507009,
+          "lines": 200,
+          "sha256": "cb3e28c9853e491d706abec6ada9b3f8110584be2883410e0228b1775e10ae7f",
+          "tracked_in_git": true
+        },
+        "truth.jsonl": {
+          "bytes": 13000,
+          "lines": 200,
+          "sha256": "84e422fff5f380216b9123e5dc2ba121e42a0acaae0cb43166b5a06216993bd3",
+          "tracked_in_git": true
+        }
+      },
+      "problem_set_hash": "0153a65426871d68",
+      "stopped_note": "2026-10-28: user asked to end all experiments; test split stopped at 190/250 cells (wave 49/65, independent_vote round 2; independent_update not started). Partial test records kept, not analysed."
+    },
+    {
+      "run_id": "main_v1__test_split",
+      "status": "complete",
+      "job_kind": "local_process",
+      "scheduler": "none",
+      "final_note": "Executed after the freeze inside run main_v1 (same run store; its device time is counted there, not here). 250/250 test cells plus 354 intervention branches; audited 0/1,254 disagreements (docs/AUDIT.md). See D-026, D-027.",
+      "total_cells": 250,
+      "completed_cells": 250,
+      "device_hours": 0.0,
+      "output_dir": "runs/main_v1"
+    },
+    {
+      "run_id": "mock_final_smoke",
+      "config_hash": "915d0f74cbf07210",
+      "output_dir": "runs/_mock/mock_final_smoke",
+      "status": "complete",
+      "is_mock": true,
+      "total_cells": 300,
+      "completed_cells": 406,
+      "device_hours": 0.0,
+      "manifest_sync_seq": 0,
+      "created_utc": "2026-10-28T03:33:32.795109Z",
+      "updated_utc": "2026-10-28T03:34:40.826164Z",
+      "last_wave": 74,
+      "problem_set_hash": "8e386a80fcddd7a2"
+    }
+  ],
+  "shutdown": {
+    "shutdown_at_utc": "2026-09-17T19:42:58+00:00",
+    "reason": "user-requested safe shutdown",
+    "processes_stopped": [
+      "fcons.cli run --run-id main_v1 (pid 81269, SIGTERM at a wave boundary)"
+    ],
+    "workflows_stopped": [
+      "wbwxv65vg / wf_936fdf68-5bd \u2014 citation corrections, pre-registration, re-audit"
+    ],
+    "cluster_jobs_stopped": [],
+    "cluster_note": "No scheduler client exists on this machine (sbatch/squeue/scancel/bjobs/qstat all absent), so no cluster job was ever submitted and none could be.",
+    "left_running_deliberately": [
+      "the user's Prime Agent kernel (rlm.repl, pid 89599) \u2014 not part of this project",
+      "the user's Cursor editor helpers with this folder open \u2014 not part of this project"
+    ],
+    "budget_reconciled_from_raw_records": true
+  },
+  "integrity_note": "responses.jsonl and trajectories.jsonl are deliberately NOT tracked in git (bulk raw output). They live on disk under each run's output_dir; the sha256, byte size and line count above make their integrity verifiable. Verify with: shasum -a 256 runs/<run_id>/responses.jsonl"
+}

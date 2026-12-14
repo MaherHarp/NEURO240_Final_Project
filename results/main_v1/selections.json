@@ -1,0 +1,53 @@
+{
+  "selected_on": "validation split only (EXPERIMENT_PLAN \u00a76.3, \u00a78.3, \u00a79.4)",
+  "probe_layers": {
+    "private_evidence_favours_first_displayed": 25,
+    "peer_majority_favours_first_displayed": 25,
+    "answer_change": 32,
+    "next_round_answer_change": 32
+  },
+  "probe_C": {
+    "private_evidence_favours_first_displayed": {
+      "activation_only": 0.01,
+      "behavioral": 10.0,
+      "behavioral+evidence": 10.0,
+      "behavioral+activation": 0.01,
+      "behavioral+evidence+activation": 0.01
+    },
+    "peer_majority_favours_first_displayed": {
+      "activation_only": 0.003,
+      "behavioral": 0.03,
+      "behavioral+evidence": 0.03,
+      "behavioral+activation": 0.003,
+      "behavioral+evidence+activation": 0.003
+    },
+    "answer_change": {
+      "activation_only": 0.001,
+      "behavioral": 0.01,
+      "behavioral+evidence": 0.01,
+      "behavioral+activation": 0.001,
+      "behavioral+evidence+activation": 0.001
+    },
+    "next_round_answer_change": {
+      "activation_only": 0.001,
+      "behavioral": 0.03,
+      "behavioral+evidence": 0.03,
+      "behavioral+activation": 0.001,
+      "behavioral+evidence+activation": 0.001
+    }
+  },
+  "trigger": {
+    "target_rate": 0.3,
+    "error": null,
+    "behavioral": {
+      "threshold": 0.5655482411384583,
+      "C": 0.001,
+      "calibrated_trajectory_rate_on_val": 0.30327868852459017
+    },
+    "behavioral_plus_activation": {
+      "threshold": 0.2761512445057444,
+      "C": 0.003,
+      "calibrated_trajectory_rate_on_val": 0.30327868852459017
+    }
+  }
+}

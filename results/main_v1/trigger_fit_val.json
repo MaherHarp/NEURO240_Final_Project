@@ -1,0 +1,19 @@
+{
+  "n_rows": 788,
+  "n_train": 544,
+  "n_calib": 244,
+  "base_rate_train": 0.04779411764705882,
+  "target_rate": 0.3,
+  "scorers": {
+    "behavioral": {
+      "threshold": 0.5655482411384583,
+      "C": 0.001,
+      "calibrated_rate_on_val": 0.30327868852459017
+    },
+    "behavioral_plus_activation": {
+      "threshold": 0.2761512445057444,
+      "C": 0.003,
+      "calibrated_rate_on_val": 0.30327868852459017
+    }
+  }
+}

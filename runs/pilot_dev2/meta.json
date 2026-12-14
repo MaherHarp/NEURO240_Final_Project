@@ -1,0 +1,104 @@
+{
+  "store_schema_version": 2,
+  "record_schema_version": 1,
+  "run_id": "pilot_dev2",
+  "is_mock": false,
+  "created_utc": "2026-09-15T23:14:16.665609Z",
+  "updated_utc": "2026-09-16T00:18:39.639682Z",
+  "opened_utc": "2026-09-15T23:14:16.665940Z",
+  "status": "running",
+  "config_hash": "c75a3797eafdb1ea",
+  "config_hashes": {
+    "experiment": "c75a3797eafdb1ea",
+    "task": "e8bda88d43557339",
+    "protocol": "863125b7e388afa1",
+    "model": "e1bf2f939890d658"
+  },
+  "config": {
+    "capture_activations": true,
+    "conditions": [
+      "ordinary",
+      "inject_wrong",
+      "inject_right"
+    ],
+    "experiment_id": "main",
+    "model": {
+      "activation_layer_fractions": [
+        0.25,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "attn_implementation": "sdpa",
+      "device": "mps",
+      "do_sample": true,
+      "enable_thinking": false,
+      "max_new_tokens": 96,
+      "model_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8,
+      "torch_dtype": "bfloat16",
+      "weights_sha256": null
+    },
+    "notes": "",
+    "protocol": {
+      "allow_format_repair_retries": 1,
+      "evidence_round": 3,
+      "injection_round": 1,
+      "max_explanation_words": 30,
+      "max_new_tokens": 96,
+      "n_agents": 6,
+      "n_independent_rounds": 1,
+      "n_post_evidence_rounds": 3,
+      "n_pre_evidence_peer_rounds": 2,
+      "peer_history_rounds": 1,
+      "protocol_version": "v1",
+      "response_format": "reason_first",
+      "topology": "fully_connected"
+    },
+    "sampling_seeds": [
+      0
+    ],
+    "task": {
+      "control_fraction": 0.1,
+      "difficulty_id": "D2_mid",
+      "generation_seed": 20260915,
+      "held_out_template_fraction": 0.2,
+      "held_out_template_id": "T2_relay",
+      "label_pairs": [
+        [
+          "TYPE-K",
+          "TYPE-M"
+        ],
+        [
+          "CLASS-R",
+          "CLASS-V"
+        ]
+      ],
+      "n_problems": 40,
+      "split_fractions": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "split_salt": "fcons-split-v1",
+      "task_version": "pilot-v1",
+      "template_ids": [
+        "T1_survey",
+        "T2_relay"
+      ]
+    }
+  },
+  "device_seconds_attributed": 3856.889299624591,
+  "device_seconds_unattributed": 0.0,
+  "device_seconds_synced_to_manifest": 0.0,
+  "manifest_sync_seq": 0,
+  "manifest_sync_pending": null,
+  "n_problems": 40,
+  "problems_hash": "9f4ba18165c88ad3095518e457eeb5e2",
+  "truth_hash": "559bd3bf1abbb44db69fd1f04bbcf221",
+  "lock_reclamations": [],
+  "log_repairs": []
+}

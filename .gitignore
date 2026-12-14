@@ -1,0 +1,48 @@
+# ---- environment ----
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# ---- large research artifacts (kept OUTSIDE git; see runs/manifest.json + docs/DATA.md) ----
+# Raw model responses and trajectories are small JSONL and ARE tracked selectively; activations are not.
+activations/
+**/*.npy
+**/*.npz
+**/*.safetensors
+**/*.pt
+models/
+hf_cache/
+
+# ---- scratch ----
+scratch/
+*.tmp
+.DS_Store
+
+# ---- run outputs: track manifest + metadata, ignore bulk payloads ----
+runs/**/activations/
+runs/**/raw_cache/
+
+# ---- mock / fixture runs: never experimental data (charter §10) ----
+runs/_mock/
+runs/mock_*/
+runs/pilot_timing/
+
+# ---- bulk raw model output: kept on disk (immutable), NOT in git ----
+# These are the experiment's raw records and can be tens of MB. They stay outside version control
+# per the shutdown instruction and charter §10 ("put large ... data outside git, with a manifest
+# explaining how to reproduce or locate them"). runs/manifest.json records each file's path, line
+# count, byte size and sha256 so its integrity is verifiable without tracking its contents.
+runs/**/responses.jsonl
+runs/**/trajectories.jsonl
+runs/**/.writer.lock
+paper/icml_overleaf.zip
+overleaf_final.zip
+overleaf_interim.zip
+submissions/final_report/final_report_overleaf_project.zip
+submissions/presentation/final_presentation_simple_static.pptx
+submissions/presentation/final_presentation_10min_static.pptx
