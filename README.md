@@ -81,7 +81,7 @@ python -m fcons.cli model-check
 
 C=ordinary,inject_wrong,inject_right,independent_vote,independent_update
 python -u -m fcons.cli --conditions $C run --run-id main_v1 --splits train,val,test
-python -m fcons.cli analyze --run-id main_v1     # behavioural results -> results/main_v1/behavioural.json
+python -m fcons.cli --conditions $C analyze --run-id main_v1   # -> results/main_v1/behavioural.json
 ```
 
 Every run command is resumable. It skips work whose output already exists and continues from `runs/<run_id>/checkpoint.json`.
